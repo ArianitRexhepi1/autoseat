@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+    "declaration": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": ".",
+    "paths": {
+      "@autoseat/shared": ["libs/shared/src"],
+      "@autoseat/queue": ["libs/queue/src"],
+      "@autoseat/browser": ["libs/browser/src"],
+      "@autoseat/strategy": ["libs/strategy/src"],
+      "@autoseat/session": ["libs/session/src"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,33 @@
+FROM node:20-bookworm AS base
+WORKDIR /app
+
+# Install Playwright system dependencies
+RUN npx playwright install-deps chromium
+
+# Copy root package files
+COPY package.json tsconfig.base.json ./
+
+# Copy library sources
+COPY libs/shared ./libs/shared
+COPY libs/queue ./libs/queue
+COPY libs/browser ./libs/browser
+COPY libs/strategy ./libs/strategy
+COPY libs/session ./libs/session
+
+# Copy worker app
+COPY apps/worker ./apps/worker
+
+# Install all workspace dependencies
+RUN npm install --workspace=@autoseat/shared \
+    --workspace=@autoseat/queue \
+    --workspace=@autoseat/browser \
+    --workspace=@autoseat/strategy \
+    --workspace=@autoseat/session \
+    --workspace=@autoseat/worker
+
+# Install Playwright browsers
+RUN npx playwright install chromium
+
+EXPOSE 3002
+
+CMD ["npx", "tsx", "apps/worker/src/index.ts"]

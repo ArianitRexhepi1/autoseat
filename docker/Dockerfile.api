@@ -1,0 +1,25 @@
+FROM node:20-alpine AS base
+WORKDIR /app
+
+# Copy root package files
+COPY package.json tsconfig.base.json ./
+
+# Copy library sources
+COPY libs/shared ./libs/shared
+COPY libs/queue ./libs/queue
+
+# Copy API app
+COPY apps/api ./apps/api
+
+# Install all dependencies
+RUN npm install --workspace=@autoseat/shared --workspace=@autoseat/queue --workspace=@autoseat/api
+
+# Production stage
+FROM node:20-alpine
+WORKDIR /app
+
+COPY --from=base /app ./
+
+EXPOSE 3000
+
+CMD ["npx", "tsx", "apps/api/src/index.ts"]

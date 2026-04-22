@@ -1,0 +1,24 @@
+{
+  "name": "@autoseat/worker",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@autoseat/shared": "1.0.0",
+    "@autoseat/queue": "1.0.0",
+    "@autoseat/browser": "1.0.0",
+    "@autoseat/strategy": "1.0.0",
+    "@autoseat/session": "1.0.0",
+    "ioredis": "^5.3.0",
+    "pino": "^8.17.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0"
+  }
+}
